@@ -7,6 +7,11 @@ class Controller {
     
     // Load view (inatumia public folder moja kwa moja)
     public function view($view, $data = []) {
+        // Make sure current_page is set for navbar
+        if (!isset($data['current_page'])) {
+            $data['current_page'] = $view;
+        }
+        
         extract($data);
         
         // View ziko kwenye folder ya public (index, about, contact, login)
@@ -44,6 +49,7 @@ class Controller {
         
         $this->view('home', [
             'page_title' => 'Home',
+            'current_page' => 'home',
             'featured_song' => $featured_song,
             'latest_songs' => $latest_songs,
             'site_stats' => $site_stats
@@ -53,37 +59,56 @@ class Controller {
     // About page
     public function about() {
         $this->view('about', [
-            'page_title' => 'About Us'
+            'page_title' => 'About Us',
+            'current_page' => 'about'
         ]);
     }
     
     // Contact page
     public function contact() {
         $this->view('contact', [
-            'page_title' => 'Contact Us'
+            'page_title' => 'Contact Us',
+            'current_page' => 'contact'
         ]);
     }
     
     // Music catalogue page
+    // Music catalogue page
     public function music() {
         $songModel = $this->model('Song');
-        $songs = $songModel->getAll();
+        $songs = $songModel->all('release_date DESC');  // Tumia all() method
         
         $this->view('music', [
             'page_title' => 'Music Catalogue',
+            'current_page' => 'music',
             'songs' => $songs
+        ]);
+    }
+
+    
+    
+    // Videos page
+    // Videos page
+    public function videos() {
+        $videoModel = $this->model('Video');
+        $videos = $videoModel->getAll();
+        
+        $this->view('videos', [
+            'page_title' => 'Videos',
+            'current_page' => 'videos',
+            'videos' => $videos
         ]);
     }
     
     // Login page
     public function login() {
-        // Check if already logged in
         if (isset($_SESSION['admin_id'])) {
             $this->redirect('admin');
         }
         
         $this->view('login', [
-            'page_title' => 'Admin Login'
+            'page_title' => 'Admin Login',
+            'current_page' => 'login'
         ]);
     }
     
@@ -199,12 +224,14 @@ class Controller {
             $type = $flash['type'];
             $message = $flash['message'];
             
-            $bgColor = $type === 'success' ? 'bg-green-500' : ($type === 'error' ? 'bg-red-500' : 'bg-blue-500');
+            $bgColor = $type === 'success' ? 'bg-success' : ($type === 'error' ? 'bg-danger' : 'bg-info');
             
             return "<div class='{$bgColor} text-white p-3 rounded mb-4'>{$message}</div>";
         }
         
         return '';
     }
+
+
 }
 ?>

@@ -5,6 +5,7 @@
 
 require_once APP_ROOT . '/app/models/Model.php';
 
+
 class Song extends Model {
     protected $table = 'songs';
     protected $primaryKey = 'id';
@@ -20,18 +21,23 @@ class Song extends Model {
         return $result;
     }
     
-    // Get latest songs
+    // Get latest songs (limited)
     public function getLatest($limit = 8) {
         $sql = "SELECT * FROM {$this->table} WHERE is_active = 1 ORDER BY release_date DESC LIMIT {$limit}";
         $result = $this->db->query($sql)->get();
         return $result;
     }
     
-    // Get all active songs
-    public function getAllActive() {
+    // Get all active songs (for music catalogue)
+    public function getAll() {
         $sql = "SELECT * FROM {$this->table} WHERE is_active = 1 ORDER BY release_date DESC";
         $result = $this->db->query($sql)->get();
         return $result;
+    }
+    
+    // Get all active songs (alias of getAll)
+    public function getAllActive() {
+        return $this->getAll();
     }
     
     // Get site statistics
@@ -55,6 +61,11 @@ class Song extends Model {
         
         $result = $this->db->query($sql)->bind('i', $id)->getOne();
         return $result;
+    }
+    
+    // Get song by ID (simple)
+    public function getById($id) {
+        return $this->find($id);
     }
     
     // Increment download count
@@ -91,6 +102,36 @@ class Song extends Model {
                 WHERE is_active = 1 
                 AND release_date >= DATE_SUB(NOW(), INTERVAL 30 DAY) 
                 ORDER BY release_date DESC";
+        
+        $result = $this->db->query($sql)->get();
+        return $result;
+    }
+    
+    // Get popular songs (most downloaded)
+    public function getPopular($limit = 8) {
+        $sql = "SELECT * FROM {$this->table} 
+                WHERE is_active = 1 
+                ORDER BY download_count DESC 
+                LIMIT {$limit}";
+        
+        $result = $this->db->query($sql)->get();
+        return $result;
+    }
+    
+    // Count total active songs
+    public function countActive() {
+        $sql = "SELECT COUNT(*) as total FROM {$this->table} WHERE is_active = 1";
+        $result = $this->db->query($sql)->getOne();
+        return $result['total'] ?? 0;
+    }
+    
+    // Get songs paginated
+    public function getPaginated($page = 1, $perPage = 12) {
+        $offset = ($page - 1) * $perPage;
+        $sql = "SELECT * FROM {$this->table} 
+                WHERE is_active = 1 
+                ORDER BY release_date DESC 
+                LIMIT {$perPage} OFFSET {$offset}";
         
         $result = $this->db->query($sql)->get();
         return $result;

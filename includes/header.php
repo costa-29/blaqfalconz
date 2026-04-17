@@ -11,10 +11,8 @@ if (session_status() === PHP_SESSION_NONE) {
 // Load site configuration
 require_once __DIR__ . '/config-site.php';
 
-// Get current page name for active state
-$current_page = basename($_SERVER['REQUEST_URI'], '.php');
-$current_page = str_replace(['/', '?'], '', $current_page);
-if (empty($current_page)) $current_page = 'home';
+// Get current page from URL (simple method)
+$current_page = isset($_GET['page']) ? $_GET['page'] : 'home';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -46,6 +44,7 @@ if (empty($current_page)) $current_page = 'home';
     
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
     <!-- AOS Animation -->
     <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
     
@@ -98,4 +97,4 @@ if (empty($current_page)) $current_page = 'home';
         <?php endforeach; ?>
     <?php endif; ?>
 </head>
-<body> 
+<body>

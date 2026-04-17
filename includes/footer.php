@@ -24,45 +24,44 @@ $current_year = date('Y');
                 <h3 class="fw-bold mb-3">
                     <span class="text-warning">BLAQ</span> FALCONZ
                 </h3>
-                <p class="text-muted">
+                <p class="text-white-50">
                     Official Music Store. Download latest songs, videos and albums from The Blaq Falconz.
                     Experience the best of Tanzanian music.
                 </p>
-                <!-- Lipa Number -->
                 <div class="mt-3">
                     <span class="badge bg-warning text-dark mb-2">Support Us</span>
-                    <p class="mb-1"><strong>Lipa Number (Vodacom):</strong></p>
+                    <p class="mb-1 text-white"><strong>Lipa Number (Vodacom):</strong></p>
                     <h4 class="text-warning fw-bold"><?= LIPA_NUMBER ?></h4>
                 </div>
             </div>
             
             <!-- Quick Links -->
             <div class="col-lg-2 col-md-6">
-                <h5 class="fw-bold mb-3">Quick Links</h5>
+                <h5 class="fw-bold mb-3 text-white">Quick Links</h5>
                 <ul class="list-unstyled">
-                    <li class="mb-2"><a href="<?= APP_URL ?>/" class="text-muted text-decoration-hover">Home</a></li>
-                    <li class="mb-2"><a href="<?= APP_URL ?>/about" class="text-muted text-decoration-hover">About Us</a></li>
-                    <li class="mb-2"><a href="<?= APP_URL ?>/music" class="text-muted text-decoration-hover">Music</a></li>
-                    <li class="mb-2"><a href="<?= APP_URL ?>/videos" class="text-muted text-decoration-hover">Videos</a></li>
-                    <li class="mb-2"><a href="<?= APP_URL ?>/contact" class="text-muted text-decoration-hover">Contact</a></li>
+                    <li class="mb-2"><a href="<?= APP_URL ?>/public/index.php" class="text-white-50 text-decoration-none hover-text-warning">Home</a></li>
+                    <li class="mb-2"><a href="<?= APP_URL ?>/public/index.php?page=about" class="text-white-50 text-decoration-none hover-text-warning">About Us</a></li>
+                    <li class="mb-2"><a href="<?= APP_URL ?>/public/index.php?page=music" class="text-white-50 text-decoration-none hover-text-warning">Music</a></li>
+                    <li class="mb-2"><a href="<?= APP_URL ?>/public/index.php?page=videos" class="text-white-50 text-decoration-none hover-text-warning">Videos</a></li>
+                    <li class="mb-2"><a href="<?= APP_URL ?>/public/index.php?page=contact" class="text-white-50 text-decoration-none hover-text-warning">Contact</a></li>
                 </ul>
             </div>
             
             <!-- Support Links -->
             <div class="col-lg-2 col-md-6">
-                <h5 class="fw-bold mb-3">Support</h5>
+                <h5 class="fw-bold mb-3 text-white">Support</h5>
                 <ul class="list-unstyled">
-                    <li class="mb-2"><a href="#" class="text-muted text-decoration-hover">FAQs</a></li>
-                    <li class="mb-2"><a href="#" class="text-muted text-decoration-hover">Privacy Policy</a></li>
-                    <li class="mb-2"><a href="#" class="text-muted text-decoration-hover">Terms of Service</a></li>
-                    <li class="mb-2"><a href="#" class="text-muted text-decoration-hover">Refund Policy</a></li>
+                    <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none hover-text-warning">FAQs</a></li>
+                    <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none hover-text-warning">Privacy Policy</a></li>
+                    <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none hover-text-warning">Terms of Service</a></li>
+                    <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none hover-text-warning">Refund Policy</a></li>
                 </ul>
             </div>
             
             <!-- Contact & Social -->
             <div class="col-lg-4 col-md-6">
-                <h5 class="fw-bold mb-3">Connect With Us</h5>
-                <p class="text-muted mb-3">
+                <h5 class="fw-bold mb-3 text-white">Connect With Us</h5>
+                <p class="text-white-50 mb-3">
                     <i class="fas fa-envelope me-2"></i> <?= SITE_EMAIL ?>
                 </p>
                 
@@ -71,7 +70,7 @@ $current_year = date('Y');
                     <?php foreach ($social_links as $platform => $link): ?>
                         <?php if ($link['url'] && $link['url'] != '#'): ?>
                         <a href="<?= $link['url'] ?>" 
-                           class="btn btn-outline-secondary rounded-circle"
+                           class="btn btn-outline-light rounded-circle"
                            target="_blank"
                            style="width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;">
                             <i class="<?= $link['icon'] ?>"></i>
@@ -82,7 +81,7 @@ $current_year = date('Y');
                 
                 <!-- Newsletter Signup -->
                 <div class="mt-3">
-                    <form action="<?= APP_URL ?>/subscribe" method="POST" class="d-flex gap-2">
+                    <form action="<?= APP_URL ?>/subscribe.php" method="POST" class="d-flex gap-2">
                         <input type="email" name="email" class="form-control form-control-sm" placeholder="Your email" required>
                         <button type="submit" class="btn btn-warning btn-sm">Subscribe</button>
                     </form>
@@ -94,18 +93,39 @@ $current_year = date('Y');
         <hr class="mt-4 mb-3 border-secondary">
         <div class="row">
             <div class="col-md-6 text-center text-md-start">
-                <p class="text-muted small mb-0">
+                <p class="text-white-50 small mb-0">
                     &copy; <?= $current_year ?> <?= SITE_NAME ?>. All Rights Reserved.
                 </p>
             </div>
             <div class="col-md-6 text-center text-md-end">
-                <p class="text-muted small mb-0">
+                <p class="text-white-50 small mb-0">
                     Designed with <i class="fas fa-heart text-danger"></i> by <?= SITE_NAME ?>
                 </p>
             </div>
         </div>
     </div>
 </footer>
+
+<style>
+.hover-text-warning:hover {
+    color: #ffc107 !important;
+}
+.text-white-50 {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+footer a {
+    transition: all 0.3s ease;
+}
+footer a:hover {
+    color: #ffc107 !important;
+    transform: translateX(5px);
+}
+.btn-outline-light:hover {
+    background-color: #ffc107 !important;
+    border-color: #ffc107 !important;
+    color: #000 !important;
+}
+</style>
 
 <!-- Bootstrap 5 JS Bundle -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
@@ -125,17 +145,6 @@ $current_year = date('Y');
             }
         });
     });
-    
-    // Add active class to current nav item
-    const currentLocation = window.location.pathname;
-    const navLinks = document.querySelectorAll('.nav-link');
-    navLinks.forEach(link => {
-        const linkPath = new URL(link.href).pathname;
-        if (currentLocation === linkPath || 
-            (currentLocation === '/' && linkPath === '/')) {
-            link.classList.add('active', 'text-warning');
-        }
-    });
 </script>
 
 <?php if (isset($extra_js)): ?>
@@ -145,4 +154,4 @@ $current_year = date('Y');
 <?php endif; ?>
 
 </body>
-</html> 
+</html>

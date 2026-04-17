@@ -12,7 +12,7 @@ date_default_timezone_set('Africa/Dar_es_Salaam');
 
 // App URLs
 define('APP_NAME', 'The Blaq Falconz');
-define('APP_URL', 'http://localhost/blaq_falconz');
+define('APP_URL', 'http://localhost/blaqfalconz');
 define('APP_ROOT', dirname(__DIR__, 2));
 
 // Upload Paths

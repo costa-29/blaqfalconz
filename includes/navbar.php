@@ -1,30 +1,38 @@
- <?php
+<?php
 // =============================================
 // DYNAMIC NAVIGATION BAR
 // =============================================
 
-// Define navigation menu items (dynamic from database in future)
+// Start session if not started
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Define navigation menu items (absolute URLs with public folder)
 $nav_items = [
-    'home' => ['name' => 'Home', 'icon' => 'fas fa-home', 'url' => APP_URL . '/'],
-    'about' => ['name' => 'About', 'icon' => 'fas fa-info-circle', 'url' => APP_URL . '/about'],
-    'music' => ['name' => 'Music', 'icon' => 'fas fa-music', 'url' => APP_URL . '/music'],
-    'videos' => ['name' => 'Videos', 'icon' => 'fas fa-video', 'url' => APP_URL . '/videos'],
-    'contact' => ['name' => 'Contact', 'icon' => 'fas fa-envelope', 'url' => APP_URL . '/contact'],
+    'home' => ['name' => 'Home', 'icon' => 'fas fa-home', 'url' => APP_URL . '/public/index.php'],
+    'about' => ['name' => 'About', 'icon' => 'fas fa-info-circle', 'url' => APP_URL . '/public/index.php?page=about'],
+    'music' => ['name' => 'Music', 'icon' => 'fas fa-music', 'url' => APP_URL . '/public/index.php?page=music'],
+    'videos' => ['name' => 'Videos', 'icon' => 'fas fa-video', 'url' => APP_URL . '/public/index.php?page=videos'],
+    'contact' => ['name' => 'Contact', 'icon' => 'fas fa-envelope', 'url' => APP_URL . '/public/index.php?page=contact'],
 ];
 
-// Check if admin is logged in
-$is_admin = isset($_SESSION['admin_id']) || isset($_SESSION['admin_username']);
+// Check if admin is logged in (check session)
+$is_admin = isset($_SESSION['admin_id']) && isset($_SESSION['admin_username']);
+
+// Get current page from URL
+$current_page = isset($_GET['page']) ? $_GET['page'] : 'home';
 ?>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="mainNav">
     <div class="container">
         <!-- Logo/Brand -->
-        <a class="navbar-brand fw-bold fs-3" href="<?= APP_URL ?>/">
+        <a class="navbar-brand fw-bold fs-3" href="<?= APP_URL ?>/public/index.php">
             <span class="text-warning">BLAQ</span> FALCONZ
         </a>
         
         <!-- Mobile Toggle Button -->
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
             <span class="navbar-toggler-icon"></span>
         </button>
         
@@ -44,14 +52,14 @@ $is_admin = isset($_SESSION['admin_id']) || isset($_SESSION['admin_username']);
             <!-- Right side buttons -->
             <div class="d-flex gap-2">
                 <?php if ($is_admin): ?>
-                    <a href="<?= APP_URL ?>/admin" class="btn btn-outline-warning btn-sm rounded-pill">
+                    <a href="<?= APP_URL ?>/admin/index.php" class="btn btn-outline-warning btn-sm rounded-pill">
                         <i class="fas fa-tachometer-alt me-1"></i> Dashboard
                     </a>
-                    <a href="<?= APP_URL ?>/auth/logout" class="btn btn-outline-danger btn-sm rounded-pill">
+                    <a href="<?= APP_URL ?>/auth/logout.php" class="btn btn-outline-danger btn-sm rounded-pill">
                         <i class="fas fa-sign-out-alt me-1"></i> Logout
                     </a>
                 <?php else: ?>
-                    <a href="<?= APP_URL ?>/login" class="btn btn-warning btn-sm rounded-pill fw-bold">
+                    <a href="<?= APP_URL ?>/public/index.php?page=login" class="btn btn-warning btn-sm rounded-pill fw-bold">
                         <i class="fas fa-user-shield me-1"></i> Admin
                     </a>
                 <?php endif; ?>
@@ -60,8 +68,15 @@ $is_admin = isset($_SESSION['admin_id']) || isset($_SESSION['admin_username']);
     </div>
 </nav>
 
+<style>
+.navbar-scrolled {
+    background: rgba(0, 0, 0, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+</style>
+
 <script>
-    // Navbar scroll effect
     window.addEventListener('scroll', function() {
         const navbar = document.getElementById('mainNav');
         if (window.scrollY > 50) {
